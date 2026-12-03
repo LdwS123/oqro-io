@@ -1,9 +1,9 @@
 # OQRO REST API
 
-Read-only JSON for insider trades, politician trades (Congress), 13F fund moves, federal contracts, lobbying, prices and a screener. Every row carries `source_url` (the official record) and `oqro_url` (the matching OQRO page). It is the same data as the [MCP server](https://github.com/LdwS123/oqro-mcp), for your own code.
+Read-only JSON with 26 endpoints for insider trades, politician trades (Congress), 13F fund moves, company financials and ownership, filings and enforcement, federal contracts, lobbying, prices, rankings, the economy and a screener. Every row carries `source_url` (the official record) and `oqro_url` (the matching OQRO page). It is the same data as the [MCP server](https://github.com/LdwS123/oqro-mcp), for your own code.
 
 - **Base URL:** `https://oqro.io/api/v1`
-- **Access:** free. Every request needs a personal API key, made in a free OQRO account (no credit card). Full, current reference: <https://oqro.io/docs/api>.
+- **Access:** free, with no paid tier for the API. Every request needs a personal API key, made in a free OQRO account (no credit card, no trial that runs out). Full, current reference: <https://oqro.io/docs/api>.
 
 ## Authentication
 
@@ -33,21 +33,49 @@ All endpoints are `GET`. Responses are JSON and are never cached. Lists are pagi
 
 Responses are `{ "data": ..., "pagination": ..., "meta": ... }`. Each key may make 60 requests per minute and 5,000 per day (UTC windows), with at most 100 rows per request; over a limit you get `429` and a `Retry-After` header.
 
-## Endpoints
+## Endpoints (26)
+
+All endpoints are free with a free key. Paged endpoints accept `limit` and `cursor`. The exact parameters, limits and examples of each endpoint are in the live reference: <https://oqro.io/docs/api>. The same endpoints are in an OpenAPI file for Postman or a code generator: <https://oqro.io/openapi.json>.
+
+**Companies**
 
 | Endpoint | What it returns |
 |---|---|
 | `GET /companies/search?q=` | Covered companies by ticker or part of a name (up to 20). |
 | `GET /companies/{ticker}` | Profile, latest close and 12-month change next to the S&P 500, annual revenue and net income from SEC filings, latest FINRA short interest, counts of recent disclosures. |
-| `GET /insider-trades` | SEC Form 4 trades (open-market purchases and sales by default) or Form 144 notices. Filters: `ticker`, `side`, `kind`, `days`, `min_value`, `limit`, `cursor`. |
-| `GET /congress-trades` | Trades disclosed by members of Congress, official amount ranges. Filters: `ticker`, `member`, `side`, `days`, `limit`, `cursor`. |
-| `GET /fund-moves` | Position changes in SEC Form 13F. Filters: `ticker`, `fund`, `change` (new, increased, reduced, exited), `limit`, `cursor`. |
-| `GET /contracts` | Prime federal contract awards (USAspending.gov). Filters: `ticker`, `days`, `min_amount`, `limit`, `cursor`. |
-| `GET /lobbying?ticker=` | Federal lobbying spend from LDA reports; quarter totals in `meta.quarter_totals`. |
+| `GET /companies/{ticker}/context` | What has been happening at one company: weekly note, recent Form 8-K reports, mergers and acquisitions, 30 and 90 day price moves. Filter: `days`. |
+| `GET /compare?a=&b=` | Two companies side by side, with the OQRO comparison page when one exists. |
 | `GET /prices/{ticker}` | Daily, weekly or monthly closes next to the S&P 500 (`days`, `interval`, `include_sp500`). |
-| `GET /screen` | Filter and sort about 850 covered companies on published numbers (price change, distance from the 12-month high, market value, revenue, profit, free cash flow, net debt, short interest, disclosed buying). |
-| `GET /export` | Events as CSV (UTF-8 with BOM), up to 1,000 rows a page and 10,000 per query. |
+| `GET /companies/{ticker}/insider-buy-context` | Recent insider open-market purchases, each with where the stock stood on the trade date. |
+| `GET /companies/{ticker}/fund-holders` | Mutual funds and ETFs holding the stock, from SEC Form N-PORT. |
+| `GET /companies/{ticker}/beneficial-owners` | Owners above 5%, from Schedules 13D and 13G. |
+| `GET /companies/{ticker}/risk-factors` | New and removed risk factor headings against the previous annual report. |
+| `GET /companies/{ticker}/sec-enforcement` | SEC litigation releases, proceedings and trading suspensions naming the company. |
+| `GET /companies/{ticker}/off-exchange` | Weekly dark-pool and other off-exchange volume (FINRA). |
 
-The exact parameters, limits and examples of each endpoint are in the live reference: <https://oqro.io/docs/api>.
+**Insiders, Congress and funds**
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /insider-trades` | SEC Form 4 trades (open-market purchases and sales by default) or Form 144 notices. Filters: `ticker`, `side`, `kind`, `days`, `min_value`. |
+| `GET /congress-trades` | Trades disclosed by members of Congress, official amount ranges. Filters: `ticker`, `member`, `side`, `days`. |
+| `GET /votes-near-trades` | Roll-call votes a member cast within 30 days of their own trade, on a bill that touches the traded company. Filters: `member`, `ticker`, `days`. |
+| `GET /fund-moves` | Position changes in SEC Form 13F. Filters: `ticker`, `fund`, `change` (new, increased, reduced, exited). |
+| `GET /leaderboard` | Members of Congress or insiders ranked by how their disclosed purchases did against the S&P 500. Filters: `kind`, `sort`, `chamber`. |
+| `GET /baskets` | Disclosure baskets (insider, Congress and fund purchases under a written rule) against the S&P 500. Filters: `slug`, `members`. |
+| `GET /stats/insider` | Insider buying statistics per year since 2006. Filters: `year`, `sector`. |
+| `GET /stats/congress` | Congress stock trading statistics per year from 2021. Filter: `year`. |
+
+**Screening, government and market**
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /screen` | Filter and sort covered companies on published numbers: price change, distance from the 12-month high, market value, revenue, profit, free cash flow, net debt, short interest, disclosed buying, federal contracts. |
+| `GET /rankings?metric=` | Companies ranked on buybacks, revenue growth, cash, dividends or R&D share of revenue, from their SEC reports. |
+| `GET /contracts` | Prime federal contract awards (USAspending.gov). Filters: `ticker`, `days`, `min_amount`. |
+| `GET /lobbying?ticker=` | Federal lobbying spend from LDA reports; quarter totals in `meta.quarter_totals`. |
+| `GET /calendar` | Earnings dates, economic releases, 13F and 10-Q deadlines, dividends and splits. Filters: `days`, `kind`, `ticker`. |
+| `GET /economy` | Treasury yields, the Fed rate, inflation, jobs, futures positioning and the next releases, each with its date and source. |
+| `GET /export` | Events as CSV (UTF-8 with BOM), up to 1,000 rows a page and 10,000 per query. |
 
 OQRO reports public filings and is not investment advice.
