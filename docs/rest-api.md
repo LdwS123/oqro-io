@@ -1,6 +1,6 @@
 # OQRO REST API
 
-Read-only JSON with 26 endpoints for insider trades, politician trades (Congress), 13F fund moves, company financials and ownership, filings and enforcement, federal contracts, lobbying, prices, rankings, the economy and a screener. Every row carries `source_url` (the official record) and `oqro_url` (the matching OQRO page). It is the same data as the [MCP server](https://github.com/LdwS123/oqro-mcp), for your own code.
+Read-only JSON with 29 endpoints for insider trades, politician trades (Congress), 13F fund moves, company financials and ownership, filings and enforcement, mergers and acquisitions, federal contracts, lobbying, prices, rankings, the economy and a screener. Every row carries `source_url` (the official record) and `oqro_url` (the matching OQRO page). It is the same data as the [MCP server](https://github.com/LdwS123/oqro-mcp), for your own code.
 
 - **Base URL:** `https://oqro.io/api/v1`
 - **Access:** free, with no paid tier for the API. Every request needs a personal API key, made in a free OQRO account (no credit card, no trial that runs out). Full, current reference: <https://oqro.io/docs/api>.
@@ -33,7 +33,7 @@ All endpoints are `GET`. Responses are JSON and are never cached. Lists are pagi
 
 Responses are `{ "data": ..., "pagination": ..., "meta": ... }`. Each key may make 60 requests per minute and 5,000 per day (UTC windows), with at most 100 rows per request; over a limit you get `429` and a `Retry-After` header.
 
-## Endpoints (26)
+## Endpoints (29)
 
 All endpoints are free with a free key. Paged endpoints accept `limit` and `cursor`. The exact parameters, limits and examples of each endpoint are in the live reference: <https://oqro.io/docs/api>. The same endpoints are in an OpenAPI file for Postman or a code generator: <https://oqro.io/openapi.json>.
 
@@ -76,6 +76,9 @@ All endpoints are free with a free key. Paged endpoints accept `limit` and `curs
 | `GET /lobbying?ticker=` | Federal lobbying spend from LDA reports; quarter totals in `meta.quarter_totals`. |
 | `GET /calendar` | Earnings dates, economic releases, 13F and 10-Q deadlines, dividends and splits. Filters: `days`, `kind`, `ticker`. |
 | `GET /economy` | Treasury yields, the Fed rate, inflation, jobs, futures positioning and the next releases, each with its date and source. |
+| `GET /economy/series` | History of official series: Treasury yields, fed funds, CPI, jobs, CFTC positioning, Treasury cash and debt, Federal Reserve H.10 exchange rates. Without `series`, the list of ids. Filters: `series`, `group`, `from`, `to`. |
+| `GET /ma` | Mergers and acquisitions read from SEC 8-K filings. Coverage is partial. Filters: `acquirer`, `target`, `ticker`, `cik`, `sector`, `status`, `from`, `to`, `updated_since`. |
+| `GET /ma/{id}` | One deal with every published development and the quoted passage of the filing. |
 | `GET /export` | Events as CSV (UTF-8 with BOM), up to 1,000 rows a page and 10,000 per query. |
 
 OQRO reports public filings and is not investment advice.

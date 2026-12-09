@@ -50,6 +50,6 @@ claude mcp add --transport http oqro https://oqro.io/api/mcp
 
 **Claude and ChatGPT (web and desktop):** add a custom connector with the URL above. Screens: <https://oqro.io/mcp>.
 
-Then ask, for example: *"Which insider purchases this week stand out against that company's last 20 years of filings? Link each filing."* The 40 tools are listed in [LdwS123/oqro-mcp](https://github.com/LdwS123/oqro-mcp).
+Then ask, for example: *"Which insider purchases this week stand out against that company's last 20 years of filings? Link each filing."* The 43 tools are listed in [LdwS123/oqro-mcp](https://github.com/LdwS123/oqro-mcp).
 
 OQRO reports public filings. It is not investment advice.

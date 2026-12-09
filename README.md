@@ -41,8 +41,8 @@ Every page, the full history, the screener, alerts, CSV exports, the REST API an
 
 | | |
 |---|---|
-| **REST API** | Free, read-only JSON, 26 endpoints, base URL `https://oqro.io/api/v1`, OpenAPI file at <https://oqro.io/openapi.json>. Repository: <https://github.com/LdwS123/oqro-api>. See [docs/rest-api.md](docs/rest-api.md) and <https://oqro.io/docs/api>. |
-| **MCP server** | Free, 40 tools. Use the same data from Claude, ChatGPT, Cursor or any MCP client: [LdwS123/oqro-mcp](https://github.com/LdwS123/oqro-mcp) (also in the official MCP Registry as `io.github.LdwS123/oqro`). |
+| **REST API** | Free, read-only JSON, 29 endpoints, base URL `https://oqro.io/api/v1`, OpenAPI file at <https://oqro.io/openapi.json>. Repository: <https://github.com/LdwS123/oqro-api>. See [docs/rest-api.md](docs/rest-api.md) and <https://oqro.io/docs/api>. |
+| **MCP server** | Free, 43 tools. Use the same data from Claude, ChatGPT, Cursor or any MCP client: [LdwS123/oqro-mcp](https://github.com/LdwS123/oqro-mcp) (also in the official MCP Registry as `io.github.LdwS123/oqro`). |
 | **Examples** | [examples/](examples/): a Python script that saves insider trades to CSV, a no-key one-liner, and the MCP setup for Claude Code, Cursor and VS Code. |
 | **llms.txt** | <https://oqro.io/llms.txt> describes the site for AI assistants. |
 
